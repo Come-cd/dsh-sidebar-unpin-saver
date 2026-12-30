@@ -1,0 +1,61 @@
+{
+  "name": "dsh-sidebar-unpin-saver",
+  "version": "0.1.0",
+  "description": "让 DSH 左侧栏的「取消固定」长久生效：面板的固定/取消固定选择保存到浏览器本地，重启后仍然保持，而不是每次重置。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "sidebar",
+    "pin",
+    "persistence"
+  ],
+  "license": "MIT",
+  "author": "L1224523855",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Come-cd/dsh-sidebar-unpin-saver.git"
+  },
+  "homepage": "https://github.com/Come-cd/dsh-sidebar-unpin-saver#readme",
+  "bugs": {
+    "url": "https://github.com/Come-cd/dsh-sidebar-unpin-saver/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "test",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/acceptance.mjs && node test/manifest.mjs ."
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.3.0-rc.1 <0.4.0"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
